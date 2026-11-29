@@ -48,7 +48,6 @@ if page=='Leaderboard':
     left,right=st.columns(2)
     with left: chart(a.reset_index(), 'player', 'Win rate %',title='Win percentage')
     with right: chart(a.reset_index(), 'player', 'Penalties',title='ხიშტი/Penalty leaderboard')
-    st.caption('Wins and win rates count shared first places as wins. Penalty rates use available hand records only.')
 elif page=='Player profiles':
     name=st.selectbox('Player',players); s=a.loc[name]; d=r[r.player.eq(name)].sort_values('game_id')
     c=st.columns(4); c[0].metric('Games',int(s.Games)); c[1].metric('Wins',int(s.Wins)); c[2].metric('Win rate',f'{s["Win rate %"]:.1f}%'); c[3].metric('Average score',f'{s.Average:.1f}')
