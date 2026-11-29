@@ -43,11 +43,11 @@ def chart(df,x,y,kind='bar',**kwargs):
 
 if page=='Leaderboard':
     c=st.columns(4)
-    c[0].metric('Games recorded',r.game_id.nunique()); c[1].metric('Players',len(players)); c[2].metric('Highest score',f'{r.final_score.max():.1f}'); c[3].metric('Recorded ხიშტი',int(h.penalty.sum()) if len(h) else '—')
+    c[0].metric('Games recorded',r.game_id.nunique()); c[1].metric('Players',len(players)); c[2].metric('Highest score',f'{r.final_score.max():.1f}'); c[3].metric('Recorded ხიშტი/Penalty',int(h.penalty.sum()) if len(h) else '—')
     st.subheader('All-time standings'); show_table(a[cols])
     left,right=st.columns(2)
     with left: chart(a.reset_index(),'player','Win rate %',title='Win percentage')
-    with right: chart(a.reset_index(),'player','Penalties',title='ხიშტი leaderboard')
+    with right: chart(a.reset_index(),'player','Penalties',title='ხიშტი/Penalty leaderboard')
     st.caption('Wins and win rates count shared first places as wins. Penalty rates use available hand records only.')
 elif page=='Player profiles':
     name=st.selectbox('Player',players); s=a.loc[name]; d=r[r.player.eq(name)].sort_values('game_id')
