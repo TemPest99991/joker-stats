@@ -92,4 +92,4 @@ else:
         d=d.sort_values('final_score',ascending=False)
         if len(d)>1: margins.append({'Game':gid,'Player':d.iloc[0].player if d.iloc[0].final_score!=d.iloc[1].final_score else 'Tie','Margin':round(d.iloc[0].final_score-d.iloc[1].final_score,1)})
     if margins: st.subheader('Winning margins'); st.dataframe(pd.DataFrame(margins).sort_values('Margin',ascending=False),hide_index=True,use_container_width=True)
-st.sidebar.caption('Read-only dashboard · No live score entry')
+
