@@ -21,7 +21,6 @@ r = r[r.game_id.isin(selected)].copy(); h = h[h.game_id.isin(selected)].copy()
 include = st.sidebar.checkbox('Include provisional hand records', value=True)
 if not include: h = h[h.status.eq('verified')]
 if r.empty: st.info('Select at least one game.'); st.stop()
-if h.status.eq('provisional').any(): st.warning('Hand transcription and penalty counts are provisional. Final scores are taken directly from the paper.')
 players = sorted(r.player.unique())
 a = r.groupby('player').agg(Games=('game_id','nunique'), Wins=('win','sum'), Average=('final_score','mean'), Best=('final_score','max'), Worst=('final_score','min'), Placement=('placement','mean'), Last=('last','sum'))
 a['Win rate %'] = 100*a.Wins/a.Games
