@@ -6,7 +6,6 @@ import streamlit as st
 ROOT = Path(__file__).parent
 st.set_page_config(page_title='Joker Stats | ჯოკერი', page_icon='♠', layout='wide')
 st.title('♠ JOKER STATS | ჯოკერი')
-st.caption('Paper scoresheets. Real rivalries. All-time statistics.')
 r = pd.read_csv(ROOT / 'data/results.csv')
 h = pd.read_csv(ROOT / 'data/hands.csv')
 if r.duplicated(['game_id','player']).any() or h.duplicated(['game_id','hand','player']).any():
