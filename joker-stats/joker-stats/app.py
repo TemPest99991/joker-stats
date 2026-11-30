@@ -49,11 +49,11 @@ def chart(df,x,y,kind='bar',**kwargs):
 
 if page=='Leaderboard':
     c=st.columns(4)
-    c[0].metric('Games recorded',r.game_id.nunique()); c[1].metric('Players',len(players)); c[2].metric('Highest score',f'{r.final_score.max():.1f}'); c[3].metric('Recorded ხიშტი',int(h.penalty.sum()) if len(h) else '—')
+    c[0].metric('Games recorded',r.game_id.nunique()); c[1].metric('Players',len(players)); c[2].metric('Highest score',f'{r.final_score.max():.1f}'); c[3].metric('Recorded ხიშტი/Penalties',int(h.penalty.sum()) if len(h) else '—')
     st.subheader('All-time standings'); show_table(a[cols])
     left,right=st.columns(2)
     with left: chart(a.reset_index(),'player','Win rate %',title='Win percentage')
-    with right: chart(a.reset_index(),'player','Penalties',title='ხიშტი leaderboard')
+    with right: chart(a.reset_index(),'player','Penalties',title='ხიშტი/Penalty leaderboard')
 elif page=='Player profiles':
     name=st.selectbox('Player',players); s=a.loc[name]; d=r[r.player.eq(name)].sort_values('game_id')
     c=st.columns(4); c[0].metric('Games',int(s.Games)); c[1].metric('Wins',int(s.Wins)); c[2].metric('Win rate',f'{s["Win rate %"]:.1f}%'); c[3].metric('Average score',f'{s.Average:.1f}')
@@ -92,7 +92,7 @@ else:
     best=r.loc[r.final_score.idxmax()]; worst=r.loc[r.final_score.idxmin()]
     c=st.columns(2); c[0].metric(f'Highest score · {best.player}',f'{best.final_score:.1f}'); c[1].metric(f'Lowest score · {worst.player}',f'{worst.final_score:.1f}')
     st.write('Most wins: **'+', '.join(a.index[a.Wins.eq(a.Wins.max())])+'**')
-    if a.Penalties.notna().any(): st.write('ხიშტის მეფე: **'+', '.join(a.index[a.Penalties.eq(a.Penalties.max())])+'**')
+    if a.Penalties.notna().any(): st.write('ხიშტის მეფე/Penalty Sovereign: **'+', '.join(a.index[a.Penalties.eq(a.Penalties.max())])+'**')
     margins=[]
     for gid,d in r.groupby('game_id'):
         sides = d.groupby('side', as_index=False).agg(
