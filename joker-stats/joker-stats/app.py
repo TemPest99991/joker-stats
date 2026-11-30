@@ -86,7 +86,7 @@ else:
     best=r.loc[r.final_score.idxmax()]; worst=r.loc[r.final_score.idxmin()]
     c=st.columns(2); c[0].metric(f'Highest score · {best.player}',f'{best.final_score:.1f}'); c[1].metric(f'Lowest score · {worst.player}',f'{worst.final_score:.1f}')
     st.write('Most wins: **'+', '.join(a.index[a.Wins.eq(a.Wins.max())])+'**')
-    if a.Penalties.notna().any(): st.write('ხიშტის მეფე/King of Penalties: **'+', '.join(a.index[a.Penalties.eq(a.Penalties.max())])+'**')
+    if a.Penalties.notna().any(): st.write('ხიშტების მეფე/King of Penalties: **'+', '.join(a.index[a.Penalties.eq(a.Penalties.max())])+'**')
     margins=[]
     for gid,d in r.groupby('game_id'):
         d=d.sort_values('final_score',ascending=False)
