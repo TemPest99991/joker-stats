@@ -104,4 +104,4 @@ else:
             margin = round(first.final_score - second.final_score, 1)
             margins.append({'Game': gid, 'Player': first.members if margin > 0 else 'Tie', 'Margin': margin})
     if margins: st.subheader('Winning margins'); st.dataframe(pd.DataFrame(margins).sort_values('Margin',ascending=False),hide_index=True,use_container_width=True)
-st.sidebar.caption('Read-only dashboard · No live score entry')
+
